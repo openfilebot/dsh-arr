@@ -6,7 +6,7 @@
  * that long, and one wrong character fails the download server-side with
  * "Failed to normalize provided link". So `prowlarr_search` stores each
  * hit's links here and shows a short `ref` (e.g. `pl_9f2c4a1b7e00`) that
- * `acquire_submit` resolves back to the byte-exact links. The model never
+ * `download_file` resolves back to the byte-exact links. The model never
  * copies the blob.
  *
  * Same-process only: refs die with the process (and prune past the cap),

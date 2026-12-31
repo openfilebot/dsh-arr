@@ -15,6 +15,7 @@ import * as ProwlarrPlugin from '../src/index.ts'
 import { MAX_LINK_REFS, storeReleaseLinks, takeReleaseLinks } from '../src/links.ts'
 import {
   Config,
+  formatSearch,
   formatSize,
   mapIndexer,
   mapRelease,
@@ -316,6 +317,8 @@ describe('registered tools', () => {
     expect(text).toContain('downloadUrl: http://localhost:9696/1/download?link=abc&file=Paper')
     // ... and a short ref resolving server-side to the byte-exact links.
     const ref = text.match(/ref: (pl_[0-9a-f]+)/)?.[1]
+    expect(text).toContain('If acquisition was requested, pass the selected ref unchanged to download_file')
+    expect(formatSearch({ query: 'none', type: 'book', total: 0, truncated: false, results: [] })).not.toContain('download_file')
     expect(ref).toBeDefined()
     expect(takeReleaseLinks(ref!)).toEqual({ downloadUrl: 'http://localhost:9696/1/download?link=abc&file=Paper' })
     expect(text).toContain('untrusted data')

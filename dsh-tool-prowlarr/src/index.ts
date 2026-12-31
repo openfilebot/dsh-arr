@@ -163,7 +163,7 @@ const releaseSchema = {
     commentUrl: { type: 'string' },
     downloadUrl: { type: 'string', description: 'Prowlarr proxy link with the API key removed; not directly fetchable' },
     magnetUrl: { type: 'string', description: 'Magnet link or second proxy link with the API key removed; try when downloadUrl fails' },
-    ref: { type: 'string', description: 'Short server-side ref for these links; pass to acquire_submit instead of copying the long URLs' },
+    ref: { type: 'string', description: 'Opaque release reference. Pass unchanged to download_file when acquiring this release.' },
     categories: { type: 'array', items: categorySchema, required: true },
   },
 } as const
@@ -251,6 +251,9 @@ export function formatSearch(value: {
     if (release.downloadUrl !== undefined) lines.push(`   downloadUrl: ${release.downloadUrl}`)
     if (release.magnetUrl !== undefined) lines.push(`   magnetUrl: ${release.magnetUrl}`)
   })
+  if (value.results.some(hit => hit.ref)) {
+    lines.push('', 'If acquisition was requested, pass the selected ref unchanged to download_file. An info URL is not a download.')
+  }
   lines.push('', UNTRUSTED_NOTE)
   return lines.join('\n')
 }
@@ -344,11 +347,9 @@ export function createTools(client: ProwlarrClient, config: ResolvedConfig): [To
   const search = defineTool({
     name: searchTool,
     description: [
-      'FIRST tool for any media request: use this first whenever the user wants to listen to, play, watch, read, get, find, or download music, film, TV, or books — including "a random <artist> album" (for music pass type "music" and query "<artist> <album or title>", picking one release from the results for "random"). Do not use a browser or Wikipedia to choose or locate media instead, and do not claim playback is unavailable because there is no streaming tool: searching here, then acquire_submit, is how such requests are fulfilled.',
-      'Search the indexers configured in Prowlarr and return matching releases (title, indexer, publish date, size, categories, info URL, download/magnet links).',
-      'Searches every enabled indexer unless indexerIds is given; call',
-      `${config.toolPrefix}_indexers first to discover ids, supported search types, and category ids.`,
-      'Results are metadata only; nothing is downloaded. Each hit lists a short ref plus its fetchable downloadUrl/magnetUrl links below the info URL — pass the ref to acquire_submit (preferred: exact, short) or one of the links; the info URL itself is a details page, not a download.',
+      'Find indexed releases by title or keyword. Search only; no files are downloaded.',
+      'For music use type "music" and query "<artist> <album or title>".',
+      `Use ${config.toolPrefix}_indexers only if you need indexer IDs, categories or supported search types.`,
     ].join(' '),
     parameters: {
       query: { type: 'string', required: true, description: 'Search terms, passed to each indexer as-is' },
