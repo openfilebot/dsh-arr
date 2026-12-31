@@ -1,5 +1,5 @@
 {
-  // Shared compiler options for the out-of-tree dsh-arrr packages. Unlike the
+  // Shared compiler options for the out-of-tree dsh-arr packages. Unlike the
   // in-tree dsh tsconfig this is self-contained: no project references into
   // the harness repository — every @deepseek-ai/* dependency resolves from
   // node_modules like any other published package. tsc is typecheck-only

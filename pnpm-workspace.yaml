@@ -2,7 +2,6 @@ packages:
   - dsh-tool-gazelle
   - dsh-tool-prowlarr
   - dsh-tool-simkl
-  - dsh-tool-download
   - dsh-tool-tag
 
 verifyDepsBeforeRun: false

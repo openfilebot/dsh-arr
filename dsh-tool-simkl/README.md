@@ -33,7 +33,7 @@ Pair discovered titles with `prowlarr_search` (`type: "movie"` or `"tvsearch"`) 
 ## Installation
 
 ```sh
-dsh plugin --profile <name> add /path/to/dsh-arrr/dsh-tool-simkl
+dsh plugin --profile <name> add /path/to/dsh-arr/dsh-tool-simkl
 export SIMKL_CLIENT_ID=...   # Optional for trending/calendar; required for search/title/episodes/random
 ```
 
